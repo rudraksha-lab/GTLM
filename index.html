@@ -129,7 +129,10 @@
       margin: 0 auto;
       border-collapse: collapse;
       table-layout: fixed;
-      font-size: clamp(19px, 4.15vw, 29px);
+
+      /* Report text reduced by 20%: clamp(19px, 4.15vw, 29px) -> clamp(15.2px, 3.32vw, 23.2px) */
+      font-size: clamp(15.2px, 3.32vw, 23.2px);
+
       font-weight: 300;
       line-height: 1.48;
     }
@@ -172,7 +175,14 @@
       .verified-icon { width: 27px; height: 27px; }
       .report-content { padding-top: 22px; padding-bottom: 70px; }
       .specimen-image-wrap { height: 147px; }
-      .report-table { width: 88%; font-size: 18px; }
+
+      .report-table {
+        width: 88%;
+
+        /* Mobile report text reduced by 20%: 18px -> 14.4px */
+        font-size: 14.4px;
+      }
+
       .report-table td { padding: 12px 10px; }
       .report-table td:last-child { padding-left: 8px; }
       .report-table col:first-child { width: 41%; }
