@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -67,7 +68,7 @@
       width: 100%;
     }
 
-    /* First and third bars are 30% shorter, left-aligned (shorter on right side) */
+    /* First and third bars are 30% shorter */
     .menu-icon span:nth-child(1),
     .menu-icon span:nth-child(3) {
       width: 70%;
@@ -130,7 +131,6 @@
       border-collapse: collapse;
       table-layout: fixed;
 
-      /* Report text reduced by 20%: clamp(19px, 4.15vw, 29px) -> clamp(15.2px, 3.32vw, 23.2px) */
       font-size: clamp(15.2px, 3.32vw, 23.2px);
 
       font-weight: 300;
@@ -168,7 +168,7 @@
       }
       .brand-logo { width: 132px; height: 53px; }
 
-      /* Three-bar menu 30% smaller: 43x33 -> 30.1x23.1 */
+      /* Three-bar menu 30% smaller */
       .menu-icon { width: 30.1px; height: 23.1px; }
 
       .verified-banner { height: 84px; gap: 8px; }
@@ -178,8 +178,6 @@
 
       .report-table {
         width: 88%;
-
-        /* Mobile report text reduced by 20%: 18px -> 14.4px */
         font-size: 14.4px;
       }
 
@@ -216,18 +214,18 @@
       <colgroup><col><col></colgroup>
       <tbody>
         <tr class="serial-row"><td>Serial</td><td id="serial">E163391</td></tr>
-        <tr><td>Specimen_Name</td><td>NATURAL MULTI STONE (BRACELET)</td></tr>
-        <tr><td>Weight</td><td>22 Grm</td></tr>
-        <tr><td>Measurments</td><td>8 MM (approx)</td></tr>
-        <tr><td>Color</td><td>MIX COLOUR</td></tr>
-        <tr><td>Shape</td><td>Round Beads</td></tr>
-        <tr><td>R.I</td><td>NA</td></tr>
-        <tr><td>S.G</td><td>None</td></tr>
-        <tr><td>Tests_Carried</td><td>Magnification</td></tr>
-        <tr><td>Origin</td><td>NATURAL</td></tr>
-        <tr><td>Conclusion</td><td>Results Confirm Natural Formation.</td></tr>
-        <tr><td>Comment</td><td>MONEY MAGNET</td></tr>
-        <tr><td>Issued To</td><td></td></tr>
+        <tr><td>Specimen_Name</td><td id="specimenName">NATURAL MULTI STONE (BRACELET)</td></tr>
+        <tr><td>Weight</td><td id="weight">22 Grm</td></tr>
+        <tr><td>Measurments</td><td id="measurements">8 MM (approx)</td></tr>
+        <tr><td>Color</td><td id="color">MIX COLOUR</td></tr>
+        <tr><td>Shape</td><td id="shape">Round Beads</td></tr>
+        <tr><td>R.I</td><td id="ri">NA</td></tr>
+        <tr><td>S.G</td><td id="sg">None</td></tr>
+        <tr><td>Tests_Carried</td><td id="testsCarried">Magnification</td></tr>
+        <tr><td>Origin</td><td id="origin">NATURAL</td></tr>
+        <tr><td>Conclusion</td><td id="conclusion">Results Confirm Natural Formation.</td></tr>
+        <tr><td>Comment</td><td id="comment">MONEY MAGNET</td></tr>
+        <tr><td>Issued To</td><td id="issuedTo"></td></tr>
       </tbody>
     </table>
   </main>
@@ -235,18 +233,92 @@
   <footer class="report-footer" aria-hidden="true"></footer>
 
   <script>
-    // Select the specimen image with ?img=RTE, ?img=R, or ?img=GTE.
-    // The matching PNG file must be in the same GitHub repository folder as this HTML.
-    const params = new URLSearchParams(window.location.search);
-    const allowedImages = ["RTE", "R", "GTE"];
-    const requestedImage = (params.get("img") || "RTE").toUpperCase();
-    const imageName = allowedImages.includes(requestedImage) ? requestedImage : "RTE";
+    async function loadReport() {
+      const params = new URLSearchParams(window.location.search);
 
-    document.getElementById("specimenImage").src = imageName + ".png";
+      // Read independent dynamic URL parameters
+      const serial = params.get("sr");
+      const weight = params.get("wt");
+      const measurements = params.get("ms");
 
-    // Serial is read from the report URL, e.g. ?sr=E163391.
-    const serial = params.get("sr");
-    if (serial) document.getElementById("serial").textContent = serial;
+      // Read specimen code
+      const allowedSpecimens = ["RTE", "GTE", "DY"];
+      const requestedSpecimen = (params.get("sp") || "RTE").toUpperCase();
+
+      // Dynamic serial, weight and measurements
+      document.getElementById("serial").textContent =
+        serial || "Not Provided";
+
+      document.getElementById("weight").textContent =
+        weight || "Not Provided";
+
+      document.getElementById("measurements").textContent =
+        measurements || "Not Provided";
+
+      // Validate specimen code
+      if (!allowedSpecimens.includes(requestedSpecimen)) {
+        document.getElementById("specimenName").textContent =
+          "Invalid specimen code";
+        return;
+      }
+
+      // Load matching specimen image
+      document.getElementById("specimenImage").src =
+        requestedSpecimen + ".png";
+
+      // Load matching specimen JSON
+      try {
+        const response = await fetch(
+          requestedSpecimen + ".json",
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+          throw new Error("Unable to load specimen JSON");
+        }
+
+        const data = await response.json();
+
+        // JSON-driven specimen properties
+        document.getElementById("specimenName").textContent =
+          data.specimenName ?? "";
+
+        document.getElementById("color").textContent =
+          data.color ?? "";
+
+        document.getElementById("shape").textContent =
+          data.shape ?? "";
+
+        document.getElementById("ri").textContent =
+          data.ri ?? "";
+
+        document.getElementById("sg").textContent =
+          data.sg ?? "";
+
+        document.getElementById("testsCarried").textContent =
+          data.testsCarried ?? "";
+
+        document.getElementById("origin").textContent =
+          data.origin ?? "";
+
+        document.getElementById("conclusion").textContent =
+          data.conclusion ?? "";
+
+        document.getElementById("comment").textContent =
+          data.comment ?? "";
+
+        document.getElementById("issuedTo").textContent =
+          data.issuedTo ?? "";
+
+      } catch (error) {
+        console.error("Report loading error:", error);
+
+        document.getElementById("specimenName").textContent =
+          "Report data unavailable";
+      }
+    }
+
+    loadReport();
   </script>
 </body>
 </html>
