@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d1d1f">
+  <title>GTLM | Verification Report</title>
+  <style>
+    :root {
+      --page-bg: #f1f1f1;
+      --ink: #3e3e3e;
+      --blue: #2521a2;
+      --orange: #ff8500;
+      --yellow: #ffc400;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Roboto, "Arial", sans-serif;
+      color: var(--ink);
+      background: var(--page-bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      height: 146px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px max(7.8%, calc((100% - 1100px) / 2));
+    }
+
+    .brand-logo {
+      display: block;
+      width: 278px;
+      height: 110px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .menu-icon {
+      width: 56px;
+      height: 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2px 0;
+      flex: 0 0 auto;
+      margin-right: 2px;
+    }
+
+    .menu-icon span {
+      height: 3px;
+      width: 100%;
+      background: #222;
+      display: block;
+    }
+
+    .verified-banner {
+      height: 155px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      color: var(--blue);
+      background: linear-gradient(105deg, #ff8500 0%, #ffad00 48%, #ffca00 100%);
+      font-size: clamp(22px, 4.1vw, 31px);
+      font-weight: 400;
+      letter-spacing: .2px;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .verified-icon {
+      width: 47px;
+      height: 47px;
+      flex: 0 0 auto;
+    }
+
+    .report-content {
+      background: var(--page-bg);
+      padding: 27px 0 88px;
+      border-radius: 18px 18px 0 0;
+      margin-top: -1px;
+      position: relative;
+    }
+
+    .specimen-image-wrap {
+      width: min(323px, 76vw);
+      height: 278px;
+      background: #fff;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .specimen-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .report-table {
+      width: 87.3%;
+      max-width: 900px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: clamp(19px, 4.15vw, 29px);
+      font-weight: 300;
+      line-height: 1.48;
+    }
+
+    .report-table col:first-child { width: 40.5%; }
+    .report-table col:last-child { width: 59.5%; }
+
+    .report-table td {
+      padding: 15px 15px;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+      border-top: 1px solid #dedede;
+    }
+
+    .report-table tr:nth-child(even) { background: #fff; }
+    .report-table tr:first-child td { border-top: 0; }
+    .report-table tr.serial-row td { padding-top: 4px; padding-bottom: 13px; }
+    .report-table td:first-child { white-space: normal; }
+    .report-table td:last-child { padding-left: 10px; }
+
+    .report-footer {
+      min-height: 480px;
+      width: 100%;
+      background: linear-gradient(105deg, #ff8500 0%, #ffad00 50%, #ffca00 100%);
+      border-radius: 0 0 0 0;
+    }
+
+    @media (max-width: 480px) {
+      .site-header {
+        height: 112px;
+        padding: 12px 6%;
+      }
+      .brand-logo { width: 220px; height: 88px; }
+      .menu-icon { width: 43px; height: 33px; }
+      .verified-banner { height: 120px; gap: 12px; }
+      .verified-icon { width: 38px; height: 38px; }
+      .report-content { padding-top: 22px; padding-bottom: 70px; }
+      .specimen-image-wrap { height: 245px; }
+      .report-table { width: 88%; font-size: 18px; }
+      .report-table td { padding: 12px 10px; }
+      .report-table td:last-child { padding-left: 8px; }
+      .report-table col:first-child { width: 41%; }
+      .report-table col:last-child { width: 59%; }
+      .report-footer { min-height: 360px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <img class="brand-logo" src="GTLM.png" alt="GTLM — Trusted Gemological Lab in India">
+    <div class="menu-icon" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <section class="verified-banner" aria-label="Verification status">
+    <svg class="verified-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M42 22.2v2.1A18.2 18.2 0 1 1 31.2 7.5" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/>
+      <path d="m14.5 22.8 8.1 8.1L44 9.5" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>VERIFIED SUCCESSFULLY</span>
+  </section>
+
+  <main class="report-content">
+    <div class="specimen-image-wrap">
+      <img id="specimenImage" class="specimen-image" src="RTE.png" alt="Verified bracelet specimen">
+    </div>
+
+    <table class="report-table" aria-label="Gemological report details">
+      <colgroup><col><col></colgroup>
+      <tbody>
+        <tr class="serial-row"><td>Serial</td><td id="serial">E163391</td></tr>
+        <tr><td>Specimen_Name</td><td>NATURAL MULTI STONE (BRACELET)</td></tr>
+        <tr><td>Weight</td><td>22 Grm</td></tr>
+        <tr><td>Measurments</td><td>8 MM (approx)</td></tr>
+        <tr><td>Color</td><td>MIX COLOUR</td></tr>
+        <tr><td>Shape</td><td>Round Beads</td></tr>
+        <tr><td>Natural_Faces</td><td>NA</td></tr>
+        <tr><td>Artificial_Faces</td><td>None</td></tr>
+        <tr><td>Tests_Carried</td><td>X-Rays, Magnification</td></tr>
+        <tr><td>Origin</td><td>NATURAL</td></tr>
+        <tr><td>Conclusion</td><td>Results Confirm Natural Seed Inside.</td></tr>
+        <tr><td>Comment</td><td>MONEY MAGNET</td></tr>
+        <tr><td>Issued To</td><td></td></tr>
+      </tbody>
+    </table>
+  </main>
+
+  <footer class="report-footer" aria-hidden="true"></footer>
+
+  <script>
+    // Select the specimen image with ?img=RTE, ?img=R, or ?img=GTE.
+    // The matching PNG file must be in the same GitHub repository folder as this HTML.
+    const params = new URLSearchParams(window.location.search);
+    const allowedImages = ["RTE", "R", "GTE"];
+    const requestedImage = (params.get("img") || "RTE").toUpperCase();
+    const imageName = allowedImages.includes(requestedImage) ? requestedImage : "RTE";
+
+    document.getElementById("specimenImage").src = imageName + ".png";
+
+    // Serial is read from the report URL, e.g. ?sr=E163391.
+    const serial = params.get("sr");
+    if (serial) document.getElementById("serial").textContent = serial;
+  </script>
+</body>
+</html>
